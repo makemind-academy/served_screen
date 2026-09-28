@@ -1,0 +1,62 @@
+{
+  "type": "application",
+  "title": "Menu Board",
+  "version": "1.0.0",
+  "initialRoute": "/board",
+  "routes": {
+    "/board": "ui://pages/board"
+  },
+  "theme": {
+    "mode": "light",
+    "color": {
+      "primary": "#8a5a2b",
+      "onPrimary": "#ffffff",
+      "primaryContainer": "#f0e2d2",
+      "onPrimaryContainer": "#3a2109",
+      "surface": "#ffffff",
+      "onSurface": "#1b1410",
+      "surfaceContainerHighest": "#f6f2ed",
+      "onSurfaceVariant": "#8b7f74",
+      "outline": "#e9e0d6",
+      "outlineVariant": "#e9e0d6",
+      "error": "#b3261e",
+      "onError": "#ffffff",
+      "warning": "#a4620a",
+      "onWarning": "#ffffff",
+      "inverseSurface": "#1b1410",
+      "inverseOnSurface": "#ffffff"
+    },
+    "spacing": {
+      "xxs": 2,
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 32,
+      "2xl": 48
+    },
+    "shape": {
+      "none": 0,
+      "extraSmall": 4,
+      "small": 8,
+      "medium": 12,
+      "large": 16,
+      "extraLarge": 28,
+      "full": 999
+    },
+    "fonts": {
+      "JetBrainsMono": {
+        "source": "asset",
+        "family": "JetBrainsMono"
+      }
+    }
+  },
+  "state": {
+    "initial": {
+      "shop": "",
+      "rows": [],
+      "footer": "",
+      "boardRule": ""
+    }
+  }
+}

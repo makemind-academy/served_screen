@@ -1,0 +1,198 @@
+{
+  "type": "page",
+  "metadata": {
+    "title": "Board v2 — cards"
+  },
+  "state": {
+    "initial": {
+      "shop": "",
+      "rows": [],
+      "footer": "",
+      "boardRule": ""
+    }
+  },
+  "content": {
+    "type": "container",
+    "decoration": {
+      "color": "{{theme.color.surfaceContainerHighest}}"
+    },
+    "child": {
+      "type": "linear",
+      "direction": "vertical",
+      "children": [
+        {
+          "type": "container",
+          "padding": {
+            "left": 30,
+            "right": 30,
+            "top": 24,
+            "bottom": 18
+          },
+          "decoration": {
+            "color": "{{theme.color.surface}}",
+            "border": {
+              "bottom": true,
+              "color": "{{theme.color.outline}}",
+              "width": 1
+            }
+          },
+          "child": {
+            "type": "linear",
+            "direction": "horizontal",
+            "crossAxisAlignment": "center",
+            "children": [
+              {
+                "type": "linear",
+                "direction": "vertical",
+                "children": [
+                  {
+                    "type": "text",
+                    "content": "{{shop}}",
+                    "style": {
+                      "fontSize": 26,
+                      "color": "{{theme.color.onSurface}}",
+                      "fontWeight": "bold",
+                      "letterSpacing": 3.0
+                    }
+                  },
+                  {
+                    "type": "text",
+                    "content": "Today's board",
+                    "style": {
+                      "fontSize": 14,
+                      "color": "{{theme.color.onSurfaceVariant}}"
+                    }
+                  }
+                ],
+                "gap": 4
+              },
+              {
+                "type": "spacer"
+              },
+              {
+                "type": "text",
+                "content": "{{footer}}",
+                "style": {
+                  "fontSize": 12,
+                  "color": "{{theme.color.onSurfaceVariant}}",
+                  "fontFamily": "JetBrainsMono"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "type": "expanded",
+          "child": {
+            "type": "container",
+            "padding": {
+              "left": 30,
+              "right": 30,
+              "top": 18,
+              "bottom": 12
+            },
+            "child": {
+              "type": "grid",
+              "items": "{{rows}}",
+              "columns": 2,
+              "rowGap": 14,
+              "columnGap": 14,
+              "itemAspectRatio": 3.0,
+              "emptyMessage": "Nothing on the board today",
+              "itemTemplate": {
+                "type": "container",
+                "padding": {
+                  "all": 18
+                },
+                "decoration": {
+                  "color": "{{theme.color.surface}}",
+                  "borderRadius": 14,
+                  "border": {
+                    "color": "{{theme.color.outline}}",
+                    "width": 1
+                  }
+                },
+                "child": {
+                  "type": "linear",
+                  "direction": "vertical",
+                  "children": [
+                    {
+                      "type": "text",
+                      "content": "{{item.name}}",
+                      "style": {
+                        "fontSize": 20,
+                        "color": "{{theme.color.onSurface}}",
+                        "fontWeight": "bold"
+                      }
+                    },
+                    {
+                      "type": "text",
+                      "content": "{{item.note}}",
+                      "style": {
+                        "fontSize": 13,
+                        "color": "{{theme.color.onSurfaceVariant}}"
+                      }
+                    },
+                    {
+                      "type": "spacer"
+                    },
+                    {
+                      "type": "linear",
+                      "direction": "horizontal",
+                      "crossAxisAlignment": "center",
+                      "children": [
+                        {
+                          "type": "spacer"
+                        },
+                        {
+                          "type": "text",
+                          "content": "{{item.price}}",
+                          "style": {
+                            "fontSize": 22,
+                            "color": "{{theme.color.primary}}",
+                            "fontFamily": "JetBrainsMono"
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "gap": 6
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "container",
+          "padding": {
+            "left": 30,
+            "right": 30,
+            "top": 4,
+            "bottom": 22
+          },
+          "child": {
+            "type": "linear",
+            "direction": "horizontal",
+            "crossAxisAlignment": "center",
+            "children": [
+              {
+                "type": "text",
+                "content": "{{boardRule}}",
+                "style": {
+                  "fontSize": 13,
+                  "color": "{{theme.color.onSurfaceVariant}}"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "crossAxisAlignment": "stretch"
+    }
+  },
+  "onInit": {
+    "type": "tool",
+    "tool": "board.data",
+    "params": {}
+  }
+}
