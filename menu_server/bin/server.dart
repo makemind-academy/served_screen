@@ -25,8 +25,20 @@ const _appFile = 'screens/app.json';
 const _dataUri = 'data://board';
 
 Future<void> main(List<String> args) async {
+  // Relative paths below are the server folder's, wherever the server is started from.
+  Directory.current = File.fromUri(Platform.script).parent.parent;
   final result = await McpServer.createAndStart(
-    config: McpServer.simpleConfig(name: 'Menu Board', version: '1.0.0'),
+    config: McpServerConfig(
+      name: 'Menu Board',
+      version: '1.0.1',
+      // The board subscribes to its screen and data; a server that pushes
+      // updates has to say it takes subscriptions.
+      capabilities: ServerCapabilities(
+        tools: ToolsCapability(),
+        resources: ResourcesCapability(subscribe: true),
+        prompts: PromptsCapability(),
+      ),
+    ),
     transportConfig: transportFor(args),
   );
 
@@ -145,6 +157,16 @@ class _Board {
         final file = args['file'] as String;
         if (!File(file).existsSync()) {
           return CallToolResult(content: [TextContent(text: 'no such screen: $file')]);
+        }
+        // Only screen files the owner put in screens/ may be served. The
+        // resource hands the file's text to every client that reads it, so a
+        // path outside that folder would publish whatever file it names.
+        final screensDir = Directory('screens').resolveSymbolicLinksSync();
+        final real = File(file).resolveSymbolicLinksSync();
+        if (!real.startsWith('$screensDir${Platform.pathSeparator}') ||
+            !real.endsWith('.json')) {
+          return CallToolResult(
+              content: [TextContent(text: 'not a screen file: $file')]);
         }
         _live = file;
         // Two things changed: what to draw, and what the footer says. Say both.

@@ -38,4 +38,9 @@ with serve_http(["dart", "run", "bin/server.dart", f"--http={PORT}"], cwd=SERVER
 
     print("owner asks for a file that is not there:", owner.call_text("board.use", {"file": "screens/v9.json"}))
     assert owner.read("ui://pages/board") == v2, "a bad request must not change the board"
+    for outside in ("../README.md", "/etc/hosts"):
+        answer = owner.call_text("board.use", {"file": outside})
+        print("a file outside screens/:", answer)
+        assert answer.startswith("not a screen file"), answer
+        assert owner.read("ui://pages/board") == v2, "a file outside screens/ must never be served"
 print("served-screen: screen swapped on the server, board drew the new one, bad request changed nothing")
